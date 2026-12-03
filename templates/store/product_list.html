@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Shop | UrbanThread{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+    <!-- Filters Sidebar -->
+    <aside class="col-lg-3">
+      <div class="card border-0 shadow-sm p-3">
+        <h5 class="fw-bold mb-3">Filter Products</h5>
+        <form method="get" action="{% url 'store:product_list' %}">
+          {% if query %}
+            <input type="hidden" name="q" value="{{ query }}">
+          {% endif %}
+
+          <div class="mb-3">
+            <label for="filter-category" class="form-label small fw-semibold">Category</label>
+            <select id="filter-category" name="category" class="form-select form-select-sm">
+              <option value="">All Categories</option>
+              {% for cat in categories %}
+                <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>
+                  {{ cat.name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="filter-size" class="form-label small fw-semibold">Size</label>
+            <select id="filter-size" name="size" class="form-select form-select-sm">
+              <option value="">All Sizes</option>
+              {% for sz in available_sizes %}
+                <option value="{{ sz }}" {% if selected_size == sz %}selected{% endif %}>{{ sz }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="filter-color" class="form-label small fw-semibold">Color</label>
+            <select id="filter-color" name="color" class="form-select form-select-sm">
+              <option value="">All Colors</option>
+              {% for col in available_colors %}
+                <option value="{{ col }}" {% if selected_color == col %}selected{% endif %}>{{ col }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="filter-sort" class="form-label small fw-semibold">Sort By</label>
+            <select id="filter-sort" name="sort" class="form-select form-select-sm">
+              <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest</option>
+              <option value="price_asc" {% if selected_sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+              <option value="price_desc" {% if selected_sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+            </select>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-dark btn-sm">Apply Filters</button>
+            <a href="{% url 'store:product_list' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <div class="col-lg-9">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">
+            {% if query %}Search: "{{ query }}"{% else %}Shop Streetwear{% endif %}
+          </h1>
+          <p class="text-muted small mb-0">{{ page_obj.paginator.count }} product{{ page_obj.paginator.count|pluralize }} found</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        {% for product in page_obj %}
+          <div class="col-6 col-md-4">
+            {% include "store/includes/product_card.html" with product=product %}
+          </div>
+        {% empty %}
+          <div class="col-12">
+            <div class="alert alert-light border text-center py-5">
+              <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
+              <h5>No matching products found</h5>
+              <p class="text-muted small mb-3">Try clearing your filters or searching for another term.</p>
+              <a href="{% url 'store:product_list' %}" class="btn btn-dark btn-sm">View All Products</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Pagination -->
+      {% if page_obj.has_other_pages %}
+        <nav class="mt-5" aria-label="Product pagination">
+          <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+              <li class="page-item">
+                <a class="page-link text-dark" href="?page={{ page_obj.previous_page_number }}&category={{ selected_category }}&size={{ selected_size }}&color={{ selected_color }}&sort={{ selected_sort }}&q={{ query }}">Previous</a>
+              </li>
+            {% endif %}
+            <li class="page-item disabled">
+              <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            </li>
+            {% if page_obj.has_next %}
+              <li class="page-item">
+                <a class="page-link text-dark" href="?page={{ page_obj.next_page_number }}&category={{ selected_category }}&size={{ selected_size }}&color={{ selected_color }}&sort={{ selected_sort }}&q={{ query }}">Next</a>
+              </li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

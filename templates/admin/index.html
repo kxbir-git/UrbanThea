@@ -1,0 +1,91 @@
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block content %}
+<div style="margin-bottom: 24px;">
+  <h2 style="margin-bottom: 14px; font-size: 18px; font-weight: 600;">UrbanThread Store Analytics</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px;">
+    <div style="background: #ffffff; border: 1px solid #ddd; border-left: 4px solid #198754; border-radius: 6px; padding: 14px;">
+      <div style="font-size: 12px; color: #666; text-transform: uppercase;">Total Paid Sales</div>
+      <div style="font-size: 24px; font-weight: 700; color: #198754; margin-top: 4px;">${{ total_sales|floatformat:2 }}</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #ddd; border-left: 4px solid #0d6efd; border-radius: 6px; padding: 14px;">
+      <div style="font-size: 12px; color: #666; text-transform: uppercase;">Total Orders</div>
+      <div style="font-size: 24px; font-weight: 700; color: #0d6efd; margin-top: 4px;">{{ total_orders }}</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #ddd; border-left: 4px solid #ffc107; border-radius: 6px; padding: 14px;">
+      <div style="font-size: 12px; color: #666; text-transform: uppercase;">Processing / Shipped</div>
+      <div style="font-size: 24px; font-weight: 700; color: #212529; margin-top: 4px;">{{ processing_orders }} / {{ shipped_orders }}</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #ddd; border-left: 4px solid #dc3545; border-radius: 6px; padding: 14px;">
+      <div style="font-size: 12px; color: #666; text-transform: uppercase;">Low-Stock Variants (&le;{{ low_stock_threshold }})</div>
+      <div style="font-size: 24px; font-weight: 700; color: #dc3545; margin-top: 4px;">{{ low_stock_variants|length }}</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
+    <div style="background: #ffffff; border: 1px solid #ddd; border-radius: 6px; padding: 14px;">
+      <h3 style="margin-top: 0; font-size: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px;">Low-Stock Alerts</h3>
+      {% if low_stock_variants %}
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="text-align: left; border-bottom: 1px solid #eee;">
+              <th style="padding: 6px 4px;">Product</th>
+              <th style="padding: 6px 4px;">Variant</th>
+              <th style="padding: 6px 4px;">SKU</th>
+              <th style="padding: 6px 4px;">Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for variant in low_stock_variants %}
+            <tr style="border-bottom: 1px solid #f5f5f5;">
+              <td style="padding: 6px 4px;">
+                <a href="{% url 'urbanthread_admin:store_product_change' variant.product.id %}">{{ variant.product.name }}</a>
+              </td>
+              <td style="padding: 6px 4px;">{{ variant.size }} / {{ variant.color }}</td>
+              <td style="padding: 6px 4px;"><code>{{ variant.sku }}</code></td>
+              <td style="padding: 6px 4px; color: #dc3545; font-weight: bold;">{{ variant.stock_quantity }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p style="color: #198754; margin: 8px 0 0;">All product variants are well stocked.</p>
+      {% endif %}
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #ddd; border-radius: 6px; padding: 14px;">
+      <h3 style="margin-top: 0; font-size: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px;">Recent Orders</h3>
+      {% if recent_orders %}
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="text-align: left; border-bottom: 1px solid #eee;">
+              <th style="padding: 6px 4px;">Order #</th>
+              <th style="padding: 6px 4px;">Customer</th>
+              <th style="padding: 6px 4px;">Total</th>
+              <th style="padding: 6px 4px;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in recent_orders %}
+            <tr style="border-bottom: 1px solid #f5f5f5;">
+              <td style="padding: 6px 4px;">
+                <a href="{% url 'urbanthread_admin:orders_order_change' order.id %}">{{ order.order_number }}</a>
+              </td>
+              <td style="padding: 6px 4px;">{{ order.full_name }}</td>
+              <td style="padding: 6px 4px;">${{ order.total_amount }}</td>
+              <td style="padding: 6px 4px;">{{ order.status }} ({{ order.payment_status }})</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p style="color: #666; margin: 8px 0 0;">No orders placed yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{{ block.super }}
+{% endblock %}

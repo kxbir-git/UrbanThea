@@ -1,0 +1,370 @@
+/* UrbanThread — Veirdo-Inspired Streetwear Theme */
+
+:root {
+  --ut-dark: #131814;
+  --ut-charcoal: #222723;
+  --ut-green: #00d67f;
+  --ut-green-dark: #009e5c;
+  --ut-bg-canvas: #f7f6f2;
+  --ut-surface: #ffffff;
+  --ut-border: #e2e0d8;
+  --ut-muted: #51575c;
+}
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ut-dark);
+  background-color: var(--ut-bg-canvas);
+  background-image:
+    radial-gradient(at 10% 15%, rgba(0, 214, 127, 0.08) 0px, transparent 45%),
+    radial-gradient(at 90% 10%, rgba(124, 58, 237, 0.07) 0px, transparent 40%),
+    radial-gradient(at 80% 85%, rgba(249, 115, 22, 0.06) 0px, transparent 45%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3D Layered Veirdo-Style Wordmark */
+.ut-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.18s ease;
+}
+
+.ut-logo-wrap:hover {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+.ut-logo-3d {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #00e68a;
+  -webkit-text-stroke: 1.5px #131814;
+  text-shadow:
+    1px 1px 0 #131814,
+    2px 2px 0 #7c3aed,
+    3px 3px 0 #ec4899,
+    4px 4px 0 #f97316,
+    5px 5px 0 #15803d,
+    6px 6px 0 #d97706,
+    7px 7px 0 #131814;
+  line-height: 1;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+h1, h2, h3, h4, h5, .font-display, .navbar-brand {
+  font-family: 'Sora', sans-serif;
+}
+
+main {
+  flex: 1;
+}
+
+/* Announcement Bar */
+.ut-announcement {
+  background-color: var(--ut-dark);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ut-announcement span.highlight {
+  color: #00e64d;
+}
+
+/* Navbar */
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ut-dark) !important;
+}
+
+.ut-nav-link {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ut-dark) !important;
+  padding: 0.5rem 0.75rem !important;
+}
+
+.ut-nav-link:hover {
+  color: var(--ut-green) !important;
+}
+
+.ut-search-pill {
+  background-color: var(--ut-surface);
+  border-radius: 999px;
+  border: 1px solid #d9dadb;
+  overflow: hidden;
+}
+
+.ut-search-pill input {
+  background: transparent;
+  border: none;
+  font-size: 0.85rem;
+  padding-left: 1rem;
+}
+
+.ut-search-pill input:focus {
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Section Headings */
+.ut-section-title {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ut-dark);
+}
+
+/* Hero Banner */
+.ut-hero-slide {
+  background:
+    radial-gradient(circle at 80% 30%, rgba(0, 230, 138, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.28) 0%, transparent 50%),
+    linear-gradient(125deg, #111613 0%, #1b221e 60%, #102a1c 100%);
+  color: #ffffff;
+  padding: 4.5rem 0;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+}
+
+.ut-hero-slide-alt {
+  background:
+    radial-gradient(circle at 75% 25%, rgba(236, 72, 153, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 15% 75%, rgba(249, 115, 22, 0.2) 0%, transparent 50%),
+    linear-gradient(125deg, #14121d 0%, #231e30 60%, #16181f 100%);
+}
+
+.ut-btn-green {
+  background-color: var(--ut-green);
+  color: #ffffff;
+  border: none;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+}
+
+.ut-btn-green:hover {
+  background-color: var(--ut-green-dark);
+  color: #ffffff;
+}
+
+/* Veirdo-Style Product Card */
+.ut-product-card {
+  border: 1.5px solid var(--ut-dark);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ut-product-card:hover {
+  transform: translate(-2px, -4px);
+  box-shadow: 5px 5px 0 var(--ut-dark);
+}
+
+.ut-card-img-wrap {
+  aspect-ratio: 4 / 5;
+  background-color: var(--ut-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.ut-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.ut-product-card:hover .ut-card-img-wrap img {
+  transform: scale(1.04);
+}
+
+.ut-badge-tag {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.55rem;
+  border-radius: 4px;
+}
+
+.ut-badge-bestseller {
+  background-color: var(--ut-dark);
+  color: #ffffff;
+}
+
+.ut-badge-new {
+  background-color: var(--ut-green);
+  color: #ffffff;
+}
+
+.ut-rating-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ut-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.ut-rating-pill i {
+  color: #f59e0b;
+}
+
+.ut-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+/* Category Tile */
+.ut-cat-tile {
+  border-radius: 14px;
+  background-color: var(--ut-dark);
+  color: #ffffff;
+  overflow: hidden;
+  position: relative;
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ut-cat-tile:hover {
+  transform: translateY(-3px);
+  background-color: var(--ut-green-dark);
+  color: #ffffff;
+}
+
+/* PDP Gallery */
+.pdp-main-img {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: var(--ut-surface);
+}
+
+.pdp-thumb {
+  width: 72px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.pdp-thumb.active,
+.pdp-thumb:hover {
+  border-color: var(--ut-dark);
+}
+
+/* Footer */
+footer {
+  background-color: var(--ut-dark);
+  color: #c9cbcc;
+}
+
+footer a {
+  color: #f2f2f2;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--ut-green);
+}
+
+/* Mobile-First Responsive Tweaks */
+.ut-mobile-cat-strip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.ut-mobile-cat-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.ut-mobile-cat-pill {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background-color: #f2f1ec;
+  border: 1px solid var(--ut-border);
+  color: var(--ut-dark);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.ut-mobile-cat-pill:hover {
+  background-color: var(--ut-dark);
+  color: #ffffff;
+}
+
+@media (max-width: 575.98px) {
+  .ut-logo-3d {
+    font-size: 1.15rem;
+    text-shadow:
+      1px 1px 0 #131814,
+      2px 2px 0 #7c3aed,
+      3px 3px 0 #ec4899,
+      4px 4px 0 #f97316,
+      5px 5px 0 #131814;
+  }
+
+  .ut-hero-slide {
+    padding: 2.75rem 0;
+    min-height: 320px;
+  }
+
+  .ut-hero-slide h1 {
+    font-size: 1.75rem;
+  }
+
+  .ut-section-title {
+    font-size: 1.15rem;
+  }
+
+  .ut-cat-tile {
+    min-height: 130px;
+    padding: 1rem;
+  }
+}

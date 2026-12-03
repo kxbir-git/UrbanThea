@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart | UrbanThread{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="h3 fw-bold mb-4">Your Shopping Bag</h1>
+
+  {% if cart_count > 0 %}
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th style="width: 150px;">Quantity</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in cart %}
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-3">
+                        {% if item.product.primary_image %}
+                          <img src="{{ item.product.primary_image.image.url }}" alt="{{ item.product.name }}" style="width: 64px; height: 80px; object-fit: cover;" class="rounded">
+                        {% endif %}
+                        <div>
+                          <a href="{{ item.product.get_absolute_url }}" class="fw-semibold text-dark text-decoration-none">
+                            {{ item.product.name }}
+                          </a>
+                          <div class="small text-muted">
+                            Size: {{ item.variant.size }} &middot; Color: {{ item.variant.color }}
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>${{ item.price }}</td>
+                    <td>
+                      <form method="post" action="{% url 'cart:update' item.variant.id %}" class="d-flex gap-1">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.variant.stock_quantity }}" class="form-control form-control-sm">
+                        <button type="submit" class="btn btn-outline-dark btn-sm">Update</button>
+                      </form>
+                    </td>
+                    <td class="fw-semibold">${{ item.line_total }}</td>
+                    <td>
+                      <form method="post" action="{% url 'cart:remove' item.variant.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-link text-danger btn-sm p-0" title="Remove">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-4">
+          <h5 class="fw-bold mb-3">Order Summary</h5>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Subtotal</span>
+            <span>${{ cart.get_subtotal }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Shipping</span>
+            <span>
+              {% if cart.get_shipping_cost == 0 %}
+                <span class="text-success fw-semibold">FREE</span>
+              {% else %}
+                ${{ cart.get_shipping_cost }}
+              {% endif %}
+            </span>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+            <span>Total</span>
+            <span>${{ cart.get_total_price }}</span>
+          </div>
+          <div class="d-grid gap-2">
+            <a href="{% url 'orders:checkout' %}" class="btn btn-dark btn-lg">Proceed to Checkout</a>
+            <a href="{% url 'store:product_list' %}" class="btn btn-outline-secondary">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-light border text-center py-5">
+      <i class="bi bi-bag fs-1 text-muted d-block mb-2"></i>
+      <h5>Your cart is empty</h5>
+      <p class="text-muted small mb-3">Looks like you haven't added any UrbanThread pieces yet.</p>
+      <a href="{% url 'store:product_list' %}" class="btn btn-dark">Start Shopping</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

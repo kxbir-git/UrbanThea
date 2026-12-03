@@ -1,0 +1,61 @@
+<div class="ut-product-card h-100 d-flex flex-column">
+  <a href="{{ product.get_absolute_url }}" class="ut-card-img-wrap d-block text-decoration-none">
+    {% if product.primary_image %}
+      <img src="{{ product.primary_image.image.url }}" alt="{{ product.primary_image.alt_text|default:product.name }}">
+    {% else %}
+      <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+        <i class="bi bi-image fs-1"></i>
+      </div>
+    {% endif %}
+
+    <!-- Top-left Veirdo-style Badges -->
+    <div class="position-absolute top-0 start-0 p-2 d-flex gap-1">
+      {% if product.is_bestseller %}
+        <span class="ut-badge-tag ut-badge-bestseller">BEST SELLER</span>
+      {% endif %}
+      {% if product.is_new_arrival %}
+        <span class="ut-badge-tag ut-badge-new">NEW DROP</span>
+      {% endif %}
+    </div>
+
+    <!-- Bottom-left Rating Pill -->
+    <div class="ut-rating-pill">
+      <i class="bi bi-star-fill me-1"></i>
+      {% if product.average_rating %}
+        {{ product.average_rating }}
+      {% else %}
+        4.8
+      {% endif %}
+    </div>
+  </a>
+
+  <div class="p-3 d-flex flex-column flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center mb-1">
+      <span class="text-uppercase text-muted fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.05em;">
+        {{ product.category.name }}
+      </span>
+      <div class="d-flex gap-1">
+        {% for col in product.available_colors|slice:":3" %}
+          <span class="ut-swatch-dot" style="background-color: {{ col.color_hex }};" title="{{ col.color }}"></span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <h6 class="mb-2" style="font-size: 0.92rem; line-height: 1.35;">
+      <a href="{{ product.get_absolute_url }}" class="text-dark text-decoration-none fw-bold">
+        {{ product.name }}
+      </a>
+    </h6>
+
+    <div class="mt-auto d-flex justify-content-between align-items-center pt-1">
+      <div>
+        <span class="fw-bold fs-6">${{ product.price }}</span>
+      </div>
+      {% if product.total_stock > 0 %}
+        <span class="small fw-semibold" style="color: var(--ut-green); font-size: 0.75rem;">In Stock</span>
+      {% else %}
+        <span class="small text-danger fw-semibold" style="font-size: 0.75rem;">Sold Out</span>
+      {% endif %}
+    </div>
+  </div>
+</div>

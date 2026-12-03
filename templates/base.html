@@ -1,0 +1,200 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}UrbanThread | Streetwear &amp; Oversized Tees{% endblock %}</title>
+  <!-- Google Fonts: Sora & IBM Plex Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="ut-announcement text-center py-2 px-2">
+    <span class="highlight">FREE SHIPPING</span> OVER $100 &nbsp;|&nbsp; <span class="highlight">NEW DROP</span> LIVE
+  </div>
+
+  <!-- Main Sticky Header (Mobile-First: All Key Actions Visible Immediately) -->
+  <header class="bg-white border-bottom sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light py-2">
+      <div class="container">
+        <!-- Brand Logo -->
+        <a class="ut-logo-wrap me-2 me-lg-4" href="{% url 'store:home' %}">
+          <span class="ut-logo-3d">URBANTHREAD</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="collapse navbar-collapse d-none d-lg-flex" id="desktopNavbar">
+          <ul class="navbar-nav me-auto mb-0">
+            <li class="nav-item">
+              <a class="nav-link ut-nav-link" href="{% url 'store:product_list' %}">All Drops</a>
+            </li>
+            {% for cat in nav_categories|slice:":4" %}
+              <li class="nav-item">
+                <a class="nav-link ut-nav-link" href="{% url 'store:product_list' %}?category={{ cat.slug }}">{{ cat.name }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <!-- Desktop Search Bar -->
+        <form class="d-none d-lg-flex me-3" method="get" action="{% url 'store:product_list' %}">
+          <div class="input-group input-group-sm ut-search-pill">
+            <input class="form-control" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder='Try searching "Oversized Tee"' aria-label="Search">
+            <button class="btn border-0 px-3" type="submit" aria-label="Search Submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Always-Visible Right Icons (Mobile + Desktop) -->
+        <div class="d-flex align-items-center gap-2 gap-sm-3 ms-auto ms-lg-0">
+          {% if user.is_authenticated %}
+            <a class="text-dark position-relative p-1" href="{% url 'store:wishlist' %}" title="Wishlist" aria-label="Wishlist">
+              <i class="bi bi-heart fs-5"></i>
+              {% if wishlist_count > 0 %}
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" style="font-size: 0.65rem;">{{ wishlist_count }}</span>
+              {% endif %}
+            </a>
+
+            <div class="dropdown">
+              <a class="text-dark text-decoration-none dropdown-toggle d-flex align-items-center gap-1 fw-semibold small" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle fs-5"></i>
+                <span class="d-none d-sm-inline">{{ user.username }}</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdown">
+                <li><a class="dropdown-item" href="{% url 'accounts:dashboard' %}">My Dashboard</a></li>
+                <li><a class="dropdown-item" href="{% url 'accounts:address_list' %}">Saved Addresses</a></li>
+                {% if user.is_superuser %}
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-success fw-bold" href="{% url 'urbanthread_admin:index' %}">Admin Panel</a></li>
+                {% endif %}
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="dropdown-item">Logout</button>
+                  </form>
+                </li>
+              </ul>
+            </div>
+          {% else %}
+            <a class="text-dark text-decoration-none d-flex align-items-center gap-1 fw-bold small" href="{% url 'accounts:login' %}" title="Login">
+              <i class="bi bi-person fs-5"></i>
+              <span class="d-none d-sm-inline text-uppercase" style="font-size: 0.78rem;">Login</span>
+            </a>
+          {% endif %}
+
+          <a class="btn btn-dark btn-sm rounded-pill px-2 px-sm-3 d-flex align-items-center gap-1" href="{% url 'cart:detail' %}">
+            <i class="bi bi-bag"></i>
+            <span class="d-none d-sm-inline">Bag</span>
+            {% if cart_count > 0 %}
+              <span class="badge bg-success rounded-pill">{{ cart_count }}</span>
+            {% endif %}
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile-Only Always-Visible Search & Scrollable Category Strip -->
+    <div class="d-lg-none border-top bg-white px-3 pt-2 pb-2">
+      <form class="mb-2" method="get" action="{% url 'store:product_list' %}">
+        <div class="input-group input-group-sm ut-search-pill">
+          <input class="form-control" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder='Search "Oversized Tee", "Hoodie"...' aria-label="Search">
+          <button class="btn border-0 px-3" type="submit" aria-label="Search Submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </form>
+      <div class="ut-mobile-cat-strip">
+        <a href="{% url 'store:product_list' %}" class="ut-mobile-cat-pill">All Drops</a>
+        {% for cat in nav_categories %}
+          <a href="{% url 'store:product_list' %}?category={{ cat.slug }}" class="ut-mobile-cat-pill">{{ cat.name }}</a>
+        {% endfor %}
+        <a href="{% url 'store:about' %}" class="ut-mobile-cat-pill">About</a>
+        <a href="{% url 'store:contact' %}" class="ut-mobile-cat-pill">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flash Messages -->
+  {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-5 mt-5">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <span class="ut-logo-3d" style="font-size: 1.35rem;">URBANTHREAD</span>
+          </div>
+          <p class="small">Bold, expressive streetwear built for the new generation. Heavyweight oversized tees, boxy hoodies, and technical cargos.</p>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-white fw-bold text-uppercase small mb-3">Categories</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="{% url 'store:product_list' %}">All Products</a></li>
+            {% for cat in nav_categories|slice:":4" %}
+              <li class="mb-2"><a href="{% url 'store:product_list' %}?category={{ cat.slug }}">{{ cat.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <h6 class="text-white fw-bold text-uppercase small mb-3">Customer Care</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="{% url 'store:about' %}">About Us</a></li>
+            <li class="mb-2"><a href="{% url 'store:contact' %}">Contact Us</a></li>
+            <li class="mb-2"><a href="{% url 'store:faqs' %}">FAQs</a></li>
+            <li class="mb-2"><a href="{% url 'store:return_policy' %}">Return Policy</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-white fw-bold text-uppercase small mb-3">Account</h6>
+          <ul class="list-unstyled small">
+            {% if user.is_authenticated %}
+              <li class="mb-2"><a href="{% url 'accounts:dashboard' %}">Order History</a></li>
+              <li class="mb-2"><a href="{% url 'store:wishlist' %}">Wishlist</a></li>
+            {% else %}
+              <li class="mb-2"><a href="{% url 'accounts:login' %}">Sign In</a></li>
+              <li class="mb-2"><a href="{% url 'accounts:register' %}">Create Account</a></li>
+            {% endif %}
+            <li class="mb-2"><a href="{% url 'cart:detail' %}">Shopping Bag</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-column flex-sm-row justify-content-between small">
+        <span>&copy; 2026 UrbanThread. All rights reserved.</span>
+        <span>Streetwear E-Commerce &middot; Django + PostgreSQL + Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

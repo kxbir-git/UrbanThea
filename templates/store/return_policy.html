@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Return Policy | UrbanThread{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="h2 fw-bold mb-4">Return &amp; Exchange Policy</h1>
+      <p class="text-secondary">
+        We want you to love your UrbanThread pieces. If the fit isn't right, we offer hassle-free returns and size exchanges within <strong>30 days</strong> of delivery.
+      </p>
+      <ul class="text-secondary mt-3">
+        <li class="mb-2">Items must be unworn, unwashed, and have all original tags attached.</li>
+        <li class="mb-2">Refunds are issued to your original payment method within 5–7 business days after inspection.</li>
+        <li class="mb-2">To initiate a return, please reach out via our <a href="{% url 'store:contact' %}" class="text-dark fw-semibold">Contact page</a> with your Order Number.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
